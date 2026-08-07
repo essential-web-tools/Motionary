@@ -5,6 +5,8 @@
 
 import { AnimationController } from './core/AnimationController.js';
 import { Registry } from './core/Registry.js';
+import { TargetResolver } from './core/TargetResolver.js';
+import { Lifecycle } from './core/Lifecycle.js';
 
 // Import built-in triggers
 import { load } from './triggers/load.js';

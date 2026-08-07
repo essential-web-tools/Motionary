@@ -5,6 +5,11 @@
   "type": "module",
   "main": "./dist/motionary.cjs.js",
   "module": "./dist/motionary.esm.js",
+  "browser": {
+    "import": "./dist/motionary.esm.js",
+    "default": "./dist/motionary.js"
+  },
+  "types": "./dist/motionary.d.ts",
   "exports": {
     ".": {
       "import": "./dist/motionary.esm.js",
@@ -17,7 +22,7 @@
       "import": "./src/effects/index.js"
     },
     "./effects/*": {
-      "import": "./src/effects/*.js"
+      "import": "./src/effects/*/index.js"
     },
     "./triggers": {
       "import": "./src/triggers/index.js"
@@ -27,30 +32,25 @@
     },
     "./composition": {
       "import": "./src/composition/index.js"
-    },
-    "./components": {
-      "import": "./src/components/index.js"
-    },
-    "./easings": {
-      "import": "./src/easings/index.js"
     }
   },
   "files": [
-    "src",
     "dist",
+    "src",
     "docs",
     "examples"
   ],
   "sideEffects": false,
   "scripts": {
     "build": "node scripts/build.js",
+    "prepare": "npm run build",
     "test": "node --experimental-vm-modules node_modules/.bin/jest",
     "lint": "eslint src/ tests/",
     "dev": "node scripts/dev-server.js"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/motionary/motionary.git"
+    "url": "https://github.com/essential-web-tools/Motionary.git"
   },
   "keywords": [
     "animation",

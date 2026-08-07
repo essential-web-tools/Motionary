@@ -59,3 +59,7 @@ export class TargetResolver {
     }
   }
 }
+
+export function resolveTarget(target) {
+  return TargetResolver.resolve(target);
+}

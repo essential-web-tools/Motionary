@@ -35,7 +35,7 @@ async function build() {
   console.log('Building Motionary...');
 
   const commonOptions = {
-    bundle: false,
+    bundle: true,
     format: 'esm',
     platform: 'browser',
     target: ['es2020'],
@@ -62,6 +62,17 @@ async function build() {
     sourcemap: true
   });
   console.log('✓ Built motionary.min.js');
+
+  // Build CJS bundle for Node require support
+  await esbuild.build({
+    ...commonOptions,
+    entryPoints: [join(srcDir, 'index.js')],
+    outfile: join(distDir, 'motionary.cjs.js'),
+    format: 'cjs',
+    minify: false,
+    sourcemap: true
+  });
+  console.log('✓ Built motionary.cjs.js');
 
   // Build IIFE browser bundle for CDN usage
   await esbuild.build({

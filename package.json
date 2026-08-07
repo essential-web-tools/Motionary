@@ -1,0 +1,79 @@
+{
+  "name": "motionary",
+  "version": "1.0.0",
+  "description": "A lightweight, modular, tree-shakeable JavaScript animation library built on the Web Animations API",
+  "type": "module",
+  "main": "./dist/motionary.cjs.js",
+  "module": "./dist/motionary.esm.js",
+  "exports": {
+    ".": {
+      "import": "./dist/motionary.esm.js",
+      "require": "./dist/motionary.cjs.js"
+    },
+    "./core": {
+      "import": "./src/core/index.js"
+    },
+    "./effects": {
+      "import": "./src/effects/index.js"
+    },
+    "./effects/*": {
+      "import": "./src/effects/*.js"
+    },
+    "./triggers": {
+      "import": "./src/triggers/index.js"
+    },
+    "./triggers/*": {
+      "import": "./src/triggers/*.js"
+    },
+    "./composition": {
+      "import": "./src/composition/index.js"
+    },
+    "./components": {
+      "import": "./src/components/index.js"
+    },
+    "./easings": {
+      "import": "./src/easings/index.js"
+    }
+  },
+  "files": [
+    "src",
+    "dist",
+    "docs",
+    "examples"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node --experimental-vm-modules node_modules/.bin/jest",
+    "lint": "eslint src/ tests/",
+    "dev": "node scripts/dev-server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/motionary/motionary.git"
+  },
+  "keywords": [
+    "animation",
+    "javascript",
+    "web-animations-api",
+    "waapi",
+    "modular",
+    "tree-shakeable",
+    "performance",
+    "browser"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "esbuild": "^0.20.0",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "browserslist": [
+    "defaults",
+    "not IE 11"
+  ]
+}

@@ -42,6 +42,7 @@ var Motionary = (() => {
     sequence: () => import_sequence.sequence,
     setReducedMotionPolicy: () => setReducedMotionPolicy,
     stagger: () => import_stagger.stagger,
+    timeline: () => import_Timeline.timeline,
     version: () => version
   });
   var import_AnimationController = require("./core/AnimationController.js");
@@ -63,6 +64,7 @@ var Motionary = (() => {
   var import_stagger = require("./composition/stagger.js");
   var import_chain = require("./composition/chain.js");
   var import_group = require("./composition/group.js");
+  var import_Timeline = require("./composition/Timeline.js");
   const builtInTriggers = {
     load: import_load.load,
     hover: import_hover.hover,
@@ -175,6 +177,7 @@ var Motionary = (() => {
     stagger,
     chain,
     group,
+    timeline,
     version
   };
   return __toCommonJS(src_exports);

@@ -2,6 +2,138 @@
 
 Composition functions allow you to combine multiple animations into coordinated sequences.
 
+## Timeline (NEW)
+
+Create declarative animation timelines with a fluent, chainable API.
+
+```javascript
+import { timeline } from 'motionary/composition';
+import { fadeIn } from 'motionary/effects/opacity/fadeIn';
+import { slideUp } from 'motionary/effects/transform/slideUp';
+import { scaleIn } from 'motionary/effects/transform/scaleIn';
+
+// Basic timeline
+timeline()
+  .to('.box', { 
+    effect: fadeIn, 
+    timing: { duration: 500 } 
+  })
+  .wait(200)
+  .to('.text', { 
+    effect: slideUp, 
+    timing: { duration: 300 } 
+  })
+  .play();
+```
+
+### Methods
+
+- `to(target, config)` - Animate element TO its final state
+- `from(target, config)` - Animate element FROM its initial state (reverse)
+- `wait(duration)` - Add a delay in the timeline
+- `label(name)` - Add a label marker for seeking
+- `at(name)` - Set current position to a label (subsequent animations align here)
+- `parallel(callback)` - Run multiple animations in parallel at current position
+- `play()` - Play the entire timeline
+- `pause()` - Pause the timeline
+- `resume()` - Resume a paused timeline
+- `cancel()` - Cancel all animations and reset
+- `finish()` - Finish all animations immediately
+- `destroy()` - Destroy all animations and cleanup
+- `seek(time)` - Seek to a specific time in ms
+- `getTotalDuration()` - Get total timeline duration in ms
+
+### Properties
+
+- `isPlaying` - Boolean, true if timeline is currently playing
+- `isPaused` - Boolean, true if timeline is paused
+- `getCurrentTime()` - Current playback position in ms
+
+### Advanced Examples
+
+#### Using Labels for Complex Timing
+
+```javascript
+timeline({ defaultDuration: 400 })
+  .label('start')
+  .to('.title', { effect: fadeIn })
+  .to('.subtitle', { effect: slideUp })
+  .at('start')  // Go back to 'start' label
+  .to('.image', { effect: scaleIn })  // Runs parallel to title
+  .wait(200)
+  .to('.button', { effect: fadeIn })
+  .play();
+```
+
+#### Parallel Sections
+
+```javascript
+timeline()
+  .to('.header', { effect: fadeIn, timing: { duration: 300 } })
+  .parallel(t => {
+    t.to('.icon', { effect: scaleIn, timing: { duration: 200 } });
+    t.to('.label', { effect: fade({ from: 0, to: 1 }), timing: { duration: 200 } });
+  })
+  .to('.content', { effect: slideUp, timing: { duration: 400 } })
+  .play();
+```
+
+#### From Animations
+
+```javascript
+// Animate FROM a scaled state (starts scaled up, animates to normal)
+timeline()
+  .from('.popup', { 
+    effect: scale({ from: 1.5, to: 1 }), 
+    timing: { duration: 300, easing: 'ease-out' } 
+  })
+  .play();
+```
+
+#### Playback Control
+
+```javascript
+const tl = timeline()
+  .to('.box', { effect: fadeIn, timing: { duration: 500 } })
+  .to('.text', { effect: slideUp, timing: { duration: 300 } });
+
+// Start playback
+tl.play();
+
+// Pause after 500ms
+setTimeout(() => tl.pause(), 500);
+
+// Resume after 1 second
+setTimeout(() => tl.resume(), 1500);
+
+// Seek to specific time
+tl.seek(800);  // Jump to 800ms mark
+
+// Get info
+console.log('Total duration:', tl.getTotalDuration());
+console.log('Current time:', tl.getCurrentTime());
+console.log('Is playing:', tl.isPlaying);
+```
+
+#### Cleanup
+
+```javascript
+const tl = timeline()
+  .to('.element', { effect: fadeIn });
+
+// When component unmounts or route changes
+tl.destroy();  // Cleans up all animations and resources
+```
+
+### Timeline Options
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `defaultDuration` | number | 1000 | Default duration for animations in ms |
+| `defaultEasing` | string | 'ease' | Default easing function |
+
+---
+
 ## Sequence
 
 Run animations one after another in order.
@@ -29,6 +161,8 @@ seq.play();
 - `finish()` - Finish all animations immediately
 - `destroy()` - Destroy all animations
 
+---
+
 ## Parallel
 
 Run animations simultaneously.
@@ -54,6 +188,8 @@ par.play();
 - `finish()` - Finish all animations
 - `destroy()` - Destroy all animations
 - `controllers` - Get array of controllers
+
+---
 
 ## Stagger
 
@@ -102,20 +238,20 @@ stag.play();
 - `cancel()` - Cancel all animations
 - `finish()` - Finish all animations
 - `destroy()` - Destroy all animations
-- `controllers` - Get array of controllers
-- `length` - Number of elements
+
+---
 
 ## Chain
 
-Like sequence but with more control over progression.
+Create an interactive sequence where you control progression.
 
 ```javascript
 import { chain } from 'motionary/composition';
 
 const ch = chain([
   { target: '.step1', effect: fadeIn },
-  { target: '.step2', effect: fadeIn },
-  { target: '.step3', effect: fadeIn }
+  { target: '.step2', effect: slideUp },
+  { target: '.step3', effect: scaleIn }
 ]);
 
 ch.play();
@@ -139,6 +275,8 @@ ch.next();       // Go to next
 - `currentIndex` - Current animation index
 - `length` - Total animations
 - `controllers` - Get all controllers
+
+---
 
 ## Group
 
@@ -176,6 +314,8 @@ grp.play();
 - `length` - Number of animations
 - `isEmpty()` - Check if group is empty
 
+---
+
 ## Combining Compositions
 
 You can nest compositions:
@@ -190,11 +330,25 @@ sequence([
     effect: fadeIn,
     delay: 50
   }),
-  
+
   // Then, animate title and button in parallel
   parallel([
     { target: '.title', effect: slideUp },
     { target: '.button', effect: pulse }
   ])
 ]).play();
+```
+
+Or use timeline for more declarative control:
+
+```javascript
+import { timeline } from 'motionary/composition';
+
+timeline()
+  .parallel(t => {
+    t.to('.title', { effect: fadeIn });
+    t.to('.image', { effect: scaleIn });
+  })
+  .to('.content', { effect: slideUp })
+  .play();
 ```

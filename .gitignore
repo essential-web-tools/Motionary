@@ -1,52 +1,28 @@
 ```
-# Dependencies
-node_modules/
-
 # Build artifacts
 dist/
-*.map
+*.js.map
 
-# Package lock files
-package-lock.json
-node_modules/.package-lock.json
+# Dependencies
+node_modules/
 
 # Environment
 .env
 .env.local
-.env.*
+*.env.*
+
+# Editors
+.vscode/
+.idea/
 
 # Logs
 *.log
 
-# Editor/IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-*.tmp
-
-# Python (if present)
+# Python
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
-.Python
-venv/
-.venv/
-.env
-
-# Coverage reports
-coverage/
-htmlcov/
-.coverage
-
-# Testing
-.nyc_output/
-coverage-final.json
-
-# OS generated files
-.DS_Store
-Thumbs.db
 
 # Compiled files
 *.o
@@ -80,4 +56,24 @@ Thumbs.db
 *.tar.bz2
 *.tar.xz
 *.tar.zst
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Cache
+.cache/
+.mypy_cache/
+.pytest_cache/
+.coverage
+coverage/
+htmlcov/
+
+# Gradle
+.gradle/
+target/
+
+# Virtual environments
+.venv/
+venv/
 ```

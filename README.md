@@ -1,5 +1,7 @@
 # Motionary
 
+![Motionary Logo](assets/motionary-logo.svg)
+
 > A lightweight, modular animation library for the modern web.
 
 Lightweight, modular, tree-shakeable JavaScript animations powered by the Web Animations API.
@@ -12,13 +14,88 @@ Lightweight, modular, tree-shakeable JavaScript animations powered by the Web An
 - **Zero Dependencies**: Pure JavaScript, no framework required
 - **Accessibility First**: Respects `prefers-reduced-motion` automatically
 - **Clean Lifecycle API**: play(), pause(), resume(), reverse(), cancel(), destroy()
-- **Composition Patterns**: sequence, parallel, stagger, chain, group
+- **Composition Patterns**: sequence, parallel, stagger, chain, group, timeline
 - **Extensible**: Register custom effects and triggers easily
+- **Timeline Sequencing**: GSAP-like declarative timeline with `.to()`, `.from()`, `.wait()`, `.label()`, `.at()`
 
 ## Installation
 
+### npm
+
 ```bash
 npm install motionary
+```
+
+### CDN (100% Frontend - No Build Required)
+
+Motionary can be used directly in the browser via CDN with zero build steps. Perfect for quick prototypes, static sites, or when you want to avoid npm entirely.
+
+#### Using jsDelivr (Recommended)
+
+```html
+<!-- Full library as ES Module -->
+<script type="module">
+  import { animate } from 'https://cdn.jsdelivr.net/npm/motionary/dist/motionary.esm.js';
+  import { fadeIn } from 'https://cdn.jsdelivr.net/npm/motionary/src/effects/opacity/fadeIn.js';
+  
+  animate({
+    target: '.hero',
+    effect: fadeIn,
+    timing: { duration: 600, easing: 'ease-out' }
+  });
+</script>
+```
+
+```html
+<!-- Minified IIFE build for traditional script tag -->
+<script src="https://cdn.jsdelivr.net/npm/motionary/dist/motionary.min.iife.js"></script>
+<script>
+  // Library available as global Motionary object
+  const { animate } = Motionary;
+  
+  animate({
+    target: '.card',
+    effect: Motionary.fadeIn,
+    timing: { duration: 500 }
+  });
+</script>
+```
+
+#### Using unpkg
+
+```html
+<script type="module">
+  import { animate } from 'https://unpkg.com/motionary/dist/motionary.esm.js';
+  import { slideUp } from 'https://unpkg.com/motionary/src/effects/transform/slideUp.js';
+  
+  animate({
+    target: '.box',
+    effect: slideUp,
+    timing: { duration: 400 }
+  });
+</script>
+```
+
+#### CDN Usage Tips
+
+- **For production**: Use the minified IIFE build (`motionary.min.iife.js`) for smallest size
+- **For development**: Use ES modules for better debugging experience
+- **Version pinning**: Lock to specific versions: `motionary@1.0.0/dist/...`
+- **Individual imports**: Import only needed effects to reduce bandwidth:
+  ```html
+  <script type="module">
+    import { animate } from 'https://cdn.jsdelivr.net/npm/motionary/dist/motionary.esm.js';
+    import { fadeIn } from 'https://cdn.jsdelivr.net/npm/motionary/src/effects/opacity/fadeIn.js';
+    // Only fadeIn is loaded, not the entire effects catalog
+  </script>
+  ```
+
+### Direct Download
+
+Download the [latest release](https://github.com/motionary/motionary/releases) and include locally:
+
+```html
+<script src="./motionary.min.iife.js"></script>
 ```
 
 ## Quick Start

@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Motionary - Web-Based GIF-Style Animations</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 100%);
+      min-height: 100vh;
+      color: #fff;
+      padding: 40px 20px;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    h1 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6, #d946ef);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .subtitle {
+      text-align: center;
+      color: #94a3b8;
+      margin-bottom: 40px;
+    }
+    
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+    
+    .demo-card {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+    }
+    
+    .demo-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+      color: #e2e8f0;
+    }
+    
+    .demo-card p {
+      font-size: 0.875rem;
+      color: #94a3b8;
+      margin-bottom: 20px;
+    }
+    
+    .animation-stage {
+      height: 150px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    /* Demo Elements */
+    .bounce-ball {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    }
+    
+    .pulse-circle {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f472b6, #ec4899);
+    }
+    
+    .shake-box {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      border-radius: 8px;
+    }
+    
+    .spin-icon {
+      width: 50px;
+      height: 50px;
+      border: 4px solid rgba(139, 92, 246, 0.3);
+      border-top-color: #8b5cf6;
+      border-radius: 50%;
+    }
+    
+    .fade-element {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #34d399, #10b981);
+      border-radius: 12px;
+    }
+    
+    .slide-element {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, #60a5fa, #3b82f6);
+      border-radius: 50%;
+    }
+    
+    .scale-element {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #f87171, #ef4444);
+      border-radius: 8px;
+    }
+    
+    .wiggle-element {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #a78bfa, #8b5cf6);
+      border-radius: 12px;
+    }
+    
+    .float-element {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #2dd4bf, #14b8a6);
+      border-radius: 50%;
+    }
+    
+    .elastic-element {
+      width: 60px;
+      height: 40px;
+      background: linear-gradient(135deg, #fb923c, #f97316);
+      border-radius: 8px;
+    }
+    
+    .swing-element {
+      width: 20px;
+      height: 70px;
+      background: linear-gradient(135deg, #c084fc, #a855f7);
+      border-radius: 4px;
+      transform-origin: top center;
+    }
+    
+    .loading-dots {
+      display: flex;
+      gap: 8px;
+    }
+    
+    .loading-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #8b5cf6;
+    }
+    
+    .skeleton-loader {
+      width: 120px;
+      height: 80px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .skeleton-shimmer {
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.2),
+        transparent
+      );
+    }
+    
+    .kenburns-image {
+      width: 120px;
+      height: 80px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6, #d946ef);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    
+    .kenburns-inner {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, #f472b6, #60a5fa);
+    }
+    
+    .gradient-bg {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, #6366f1, #8b5cf6, #d946ef);
+      background-size: 200% 200%;
+      border-radius: 12px;
+    }
+    
+    .typing-text {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #34d399;
+    }
+    
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.2em;
+      background: #34d399;
+      margin-left: 2px;
+      vertical-align: text-bottom;
+    }
+    
+    .progress-ring {
+      width: 80px;
+      height: 80px;
+    }
+    
+    .progress-ring circle {
+      fill: none;
+      stroke-width: 6;
+    }
+    
+    .progress-ring__bg {
+      stroke: rgba(255, 255, 255, 0.1);
+    }
+    
+    .progress-ring__bar {
+      stroke: #8b5cf6;
+      stroke-linecap: round;
+      transform: rotate(-90deg);
+      transform-origin: center;
+      stroke-dasharray: 201;
+      stroke-dashoffset: 201;
+    }
+    
+    .btn-replay {
+      margin-top: 15px;
+      padding: 8px 16px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      border: none;
+      border-radius: 6px;
+      color: white;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    
+    .btn-replay:hover {
+      transform: scale(1.05);
+    }
+    
+    code {
+      display: block;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      color: #94a3b8;
+      margin-top: 15px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎬 Motionary GIF-Style Animations</h1>
+    <p class="subtitle">Web-based animated graphics powered by Motionary</p>
+    
+    <div class="demo-grid">
+      <!-- Bounce Animation -->
+      <div class="demo-card">
+        <h3>Bouncing Ball</h3>
+        <p>Continuous bounce effect like an animated GIF</p>
+        <div class="animation-stage">
+          <div class="bounce-ball" id="bounce1"></div>
+        </div>
+        <button class="btn-replay" onclick="replayBounce()">Replay</button>
+        <code>animate({<br>&nbsp;&nbsp;target: '.ball',<br>&nbsp;&nbsp;effect: bounce,<br>&nbsp;&nbsp;timing: { duration: 600, iterations: Infinity }<br>})</code>
+      </div>
+      
+      <!-- Pulse Animation -->
+      <div class="demo-card">
+        <h3>Pulse Effect</h3>
+        <p>Rhythmic pulsing notification style</p>
+        <div class="animation-stage">
+          <div class="pulse-circle" id="pulse1"></div>
+        </div>
+        <button class="btn-replay" onclick="replayPulse()">Replay</button>
+        <code>animate({<br>&nbsp;&nbsp;target: '.circle',<br>&nbsp;&nbsp;effect: pulse,<br>&nbsp;&nbsp;timing: { duration: 1000, iterations: Infinity }<br>})</code>
+      </div>
+      
+      <!-- Shake Animation -->
+      <div class="demo-card">
+        <h3>Shake Warning</h3>
+        <p>Error or alert shake indicator</p>
+        <div class="animation-stage">
+          <div class="shake-box" id="shake1"></div>
+        </div>
+        <button class="btn-replay" onclick="replayShake()">Replay</button>
+        <code>animate({<br>&nbsp;&nbsp;target: '.box',<br>&nbsp;&nbsp;effect: shake,<br>&nbsp;&nbsp;timing: { duration: 500 }<br>})</code>
+      </div>
+      
+      <!-- Spin Loading -->
+      <div class="demo-card">
+        <h3>Loading Spinner</h3>
+        <p>Classic loading indicator</p>
+        <div class="animation-stage">
+          <div class="spin-icon" id="spin1"></div>
+        </div>
+        <button class="btn-replay" onclick="replaySpin()">Replay</button>
+        <code>animate({<br>&nbsp;&nbsp;target: '.spinner',<br>&nbsp;&nbsp;effect: rotate,<br>&nbsp;&nbsp;timing: { duration: 1000, iterations: Infinity }<br>})</code>
+      </div>
+      
+      <!-- Fade Loop -->
+      <div class="demo-card">
+        <h3>Fade In/Out</h3>
+        <p>Smooth breathing fade effect</p>
+        <div class="animation-stage">
+          <div class="fade-element" id="fade1"></div>
+        </div>
+        <button class="btn-replay" onclick="replayFade()">Replay</button>
+        <code>animate({<br>&nbsp;&nbsp;target: '.element',<br>&nbsp;&nbsp;effect: fade,<br>&nbsp;&nbsp;timing: { duration: 1500, direction: 'alternate', iterations: Infinity }<br>})</code>
+      </div>
+      
+      <!-- Slide Loop -->
+      <div class="demo-card">
+        <h3>Sliding Element</h3>
+        <p>Back and forth slide animation</p>
+        <div class="animation-stage">
+          <div class="slide-element" id="slide1"></div>
+        </div>
+        <button class="btn-replay" onclick="replaySlide()">Replay</button>
+        <code>animate({<br>&nbsp;&nbsp;target: '.element',<br>&nbsp;&nbsp;effect: slide({ x: 40 }),<br>&nbsp;&nbsp;timing: { duration: 800, direction: 'alternate', iterations: Infinity }<br>})</code>
+      </div>
+      
+      <!-- Scale Pulse -->
+      <div class="demo-card">
+        <h3>Scale Pulse</h3>
+        <p>Growing and shrinking effect</p>
+        <div class="animation-stage">
+          <div class="scale-element" id="scale1"></div>
+        </div>
+        <button class="btn-replay" onclick="replayScale()">Replay</button>
+        <code>animate({<br>&nbsp;&nbsp;target: '.element',<br>&nbsp;&nbsp;effect: scale({ from: 0.5, to: 1.2 }),<br>&nbsp;&nbsp;timing: { duration: 1000, direction: 'alternate', iterations: Infinity }<br>})</code>
+      </div>
+      
+      <!-- Wiggle -->
+      <div class="demo-card">
+        <h3>Wiggle</h3>
+        <p>Playful wiggling motion</p>
+        <div class="animation-stage">
+          <div class="wiggle-element" id="wiggle1"></div>
+        </div>
+        <button class="btn-replay" onclick="replayWiggle()">Replay</button>
+        <code>animate({<br>&nbsp;&nbsp;target: '.element',<br>&nbsp;&nbsp;effect: wiggle,<br>&nbsp;&nbsp;timing: { duration: 600, iterations: Infinity }<br>})</code>
+      </div>
+      
+      <!-- Float -->
+      <div class="demo-card">
+        <h3>Float</h3>
+        <p>Gentle floating motion</p>
+        <div class="animation-stage">
+          <div class="float-element" id="float1"></div>
+        </div>
+        <button class="btn-replay" onclick="replayFloat()">Replay</button>
+        <code>animate({<br>&nbsp;&nbsp;target: '.element',<br>&nbsp;&nbsp;effect: float,<br>&nbsp;&nbsp;timing: { duration: 2000, iterations: Infinity }<br>})</code>
+      </div>
+      
+      <!-- Elastic -->
+      <div class="demo-card">
+        <h3>Elastic Bounce</h3>
+        <p>Springy elastic animation</p>
+        <div class="animation-stage">
+          <div class="elastic-element" id="elastic1"></div>
+        </div>
+        <button class="btn-replay" onclick="replayElastic()">Replay</button>
+        <code>animate({<br>&nbsp;&nbsp;target: '.element',<br>&nbsp;&nbsp;effect: elastic,<br>&nbsp;&nbsp;timing: { duration: 800, iterations: Infinity }<br>})</code>
+      </div>
+      
+      <!-- Swing -->
+      <div class="demo-card">
+        <h3>Swing</h3>
+        <p>Pendulum-like swinging</p>
+        <div class="animation-stage">
+          <div class="swing-element" id="swing1"></div>
+        </div>
+        <button class="btn-replay" onclick="replaySwing()">Replay</button>
+        <code>animate({<br>&nbsp;&nbsp;target: '.element',<br>&nbsp;&nbsp;effect: swing,<br>&nbsp;&nbsp;timing: { duration: 1200, iterations: Infinity }<br>})</code>
+      </div>
+      
+      <!-- Loading Dots -->
+      <div class="demo-card">
+        <h3>Loading Dots</h3>
+        <p>Sequential dot animation</p>
+        <div class="animation-stage">
+          <div class="loading-dots" id="dots1">
+            <div class="loading-dot"></div>
+            <div class="loading-dot"></div>
+            <div class="loading-dot"></div>
+          </div>
+        </div>
+        <button class="btn-replay" onclick="replayDots()">Replay</button>
+        <code>stagger({<br>&nbsp;&nbsp;target: '.dot',<br>&nbsp;&nbsp;effect: scale({ from: 0.5, to: 1 }),<br>&nbsp;&nbsp;delay: 150,<br>&nbsp;&nbsp;timing: { duration: 600, direction: 'alternate', iterations: Infinity }<br>})</code>
+      </div>
+      
+      <!-- Skeleton Shimmer -->
+      <div class="demo-card">
+        <h3>Skeleton Shimmer</h3>
+        <p>Loading placeholder effect</p>
+        <div class="animation-stage">
+          <div class="skeleton-loader">
+            <div class="skeleton-shimmer" id="shimmer1"></div>
+          </div>
+        </div>
+        <button class="btn-replay" onclick="replayShimmer()">Replay</button>
+        <code>animate({<br>&nbsp;&nbsp;target: '.shimmer',<br>&nbsp;&nbsp;effect: shimmer,<br>&nbsp;&nbsp;timing: { duration: 1500, iterations: Infinity }<br>})</code>
+      </div>
+      
+      <!-- Ken Burns -->
+      <div class="demo-card">
+        <h3>Ken Burns Effect</h3>
+        <p>Zoom and pan image effect</p>
+        <div class="animation-stage">
+          <div class="kenburns-image">
+            <div class="kenburns-inner" id="kenburns1"></div>
+          </div>
+        </div>
+        <button class="btn-replay" onclick="replayKenBurns()">Replay</button>
+        <code>animate({<br>&nbsp;&nbsp;target: '.image',<br>&nbsp;&nbsp;effect: kenBurns,<br>&nbsp;&nbsp;timing: { duration: 4000, iterations: Infinity }<br>})</code>
+      </div>
+      
+      <!-- Gradient Flow -->
+      <div class="demo-card">
+        <h3>Gradient Flow</h3>
+        <p>Animated gradient background</p>
+        <div class="animation-stage">
+          <div class="gradient-bg" id="gradient1"></div>
+        </div>
+        <button class="btn-replay" onclick="replayGradient()">Replay</button>
+        <code>animate({<br>&nbsp;&nbsp;target: '.gradient',<br>&nbsp;&nbsp;effect: gradientFlow,<br>&nbsp;&nbsp;timing: { duration: 3000, iterations: Infinity }<br>})</code>
+      </div>
+      
+      <!-- Typing Effect -->
+      <div class="demo-card">
+        <h3>Typing Text</h3>
+        <p>Character-by-character reveal</p>
+        <div class="animation-stage">
+          <div class="typing-text">
+            Hello<span class="cursor" id="cursor1"></span>
+          </div>
+        </div>
+        <button class="btn-replay" onclick="replayTyping()">Replay</button>
+        <code>animate({<br>&nbsp;&nbsp;target: '.text',<br>&nbsp;&nbsp;effect: textReveal,<br>&nbsp;&nbsp;timing: { duration: 2000 }<br>})</code>
+      </div>
+      
+      <!-- Progress Ring -->
+      <div class="demo-card">
+        <h3>Progress Ring</h3>
+        <p>Circular progress indicator</p>
+        <div class="animation-stage">
+          <svg class="progress-ring" viewBox="0 0 80 80">
+            <circle class="progress-ring__bg" cx="40" cy="40" r="32"/>
+            <circle class="progress-ring__bar" id="progress1" cx="40" cy="40" r="32"/>
+          </svg>
+        </div>
+        <button class="btn-replay" onclick="replayProgress()">Replay</button>
+        <code>animate({<br>&nbsp;&nbsp;target: '.progress',<br>&nbsp;&nbsp;effect: progress(75),<br>&nbsp;&nbsp;timing: { duration: 2000 }<br>})</code>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { animate } from './dist/motionary.esm.js';
+    import { bounce } from './src/effects/motion/bounce.js';
+    import { pulse } from './src/effects/motion/pulse.js';
+    import { shake } from './src/effects/motion/shake.js';
+    import { rotate } from './src/effects/transform/rotate.js';
+    import { fade } from './src/effects/opacity/fade.js';
+    import { slide } from './src/effects/transform/slide.js';
+    import { scale } from './src/effects/transform/scale.js';
+    import { wiggle } from './src/effects/motion/wiggle.js';
+    import { float } from './src/effects/motion/float.js';
+    import { elastic } from './src/effects/motion/elastic.js';
+    import { swing } from './src/effects/motion/swing.js';
+    import { stagger } from './src/composition/stagger.js';
+    import { shimmer } from './src/effects/loading/shimmer.js';
+    import { kenBurns } from './src/effects/images/kenBurns.js';
+    import { gradientFlow } from './src/effects/backgrounds/gradientFlow.js';
+    import { textReveal } from './src/effects/text/textReveal.js';
+    import { progress } from './src/effects/loading/progress.js';
+
+    // Store animation controllers for replay
+    const animations = {};
+
+    // Bounce
+    function initBounce() {
+      const el = document.getElementById('bounce1');
+      if (animations.bounce) animations.bounce.destroy();
+      animations.bounce = animate({
+        target: el,
+        effect: bounce({ height: 60 }),
+        timing: { duration: 600, iterations: Infinity }
+      });
+    }
+
+    // Pulse
+    function initPulse() {
+      const el = document.getElementById('pulse1');
+      if (animations.pulse) animations.pulse.destroy();
+      animations.pulse = animate({
+        target: el,
+        effect: pulse(),
+        timing: { duration: 1000, iterations: Infinity }
+      });
+    }
+
+    // Shake
+    function initShake() {
+      const el = document.getElementById('shake1');
+      if (animations.shake) animations.shake.destroy();
+      animations.shake = animate({
+        target: el,
+        effect: shake(),
+        timing: { duration: 500, iterations: Infinity }
+      });
+    }
+
+    // Spin
+    function initSpin() {
+      const el = document.getElementById('spin1');
+      if (animations.spin) animations.spin.destroy();
+      animations.spin = animate({
+        target: el,
+        effect: rotate({ from: 0, to: 360 }),
+        timing: { duration: 1000, iterations: Infinity }
+      });
+    }
+
+    // Fade
+    function initFade() {
+      const el = document.getElementById('fade1');
+      if (animations.fade) animations.fade.destroy();
+      animations.fade = animate({
+        target: el,
+        effect: fade({ from: 0.3, to: 1 }),
+        timing: { duration: 1500, direction: 'alternate', iterations: Infinity }
+      });
+    }
+
+    // Slide
+    function initSlide() {
+      const el = document.getElementById('slide1');
+      if (animations.slide) animations.slide.destroy();
+      animations.slide = animate({
+        target: el,
+        effect: slide({ x: 40, y: 0 }),
+        timing: { duration: 800, direction: 'alternate', iterations: Infinity }
+      });
+    }
+
+    // Scale
+    function initScale() {
+      const el = document.getElementById('scale1');
+      if (animations.scale) animations.scale.destroy();
+      animations.scale = animate({
+        target: el,
+        effect: scale({ from: 0.5, to: 1.2 }),
+        timing: { duration: 1000, direction: 'alternate', iterations: Infinity }
+      });
+    }
+
+    // Wiggle
+    function initWiggle() {
+      const el = document.getElementById('wiggle1');
+      if (animations.wiggle) animations.wiggle.destroy();
+      animations.wiggle = animate({
+        target: el,
+        effect: wiggle(),
+        timing: { duration: 600, iterations: Infinity }
+      });
+    }
+
+    // Float
+    function initFloat() {
+      const el = document.getElementById('float1');
+      if (animations.float) animations.float.destroy();
+      animations.float = animate({
+        target: el,
+        effect: float({ distance: 20 }),
+        timing: { duration: 2000, iterations: Infinity }
+      });
+    }
+
+    // Elastic
+    function initElastic() {
+      const el = document.getElementById('elastic1');
+      if (animations.elastic) animations.elastic.destroy();
+      animations.elastic = animate({
+        target: el,
+        effect: elastic(),
+        timing: { duration: 800, iterations: Infinity }
+      });
+    }
+
+    // Swing
+    function initSwing() {
+      const el = document.getElementById('swing1');
+      if (animations.swing) animations.swing.destroy();
+      animations.swing = animate({
+        target: el,
+        effect: swing({ angle: 30 }),
+        timing: { duration: 1200, iterations: Infinity }
+      });
+    }
+
+    // Loading Dots
+    function initDots() {
+      const dots = document.querySelectorAll('#dots1 .loading-dot');
+      if (animations.dots) animations.dots.destroy();
+      animations.dots = stagger({
+        target: dots,
+        effect: scale({ from: 0.3, to: 1 }),
+        delay: 150,
+        timing: { duration: 600, direction: 'alternate', iterations: Infinity }
+      });
+    }
+
+    // Shimmer
+    function initShimmer() {
+      const el = document.getElementById('shimmer1');
+      if (animations.shimmer) animations.shimmer.destroy();
+      animations.shimmer = animate({
+        target: el,
+        effect: shimmer(),
+        timing: { duration: 1500, iterations: Infinity }
+      });
+    }
+
+    // Ken Burns
+    function initKenBurns() {
+      const el = document.getElementById('kenburns1');
+      if (animations.kenburns) animations.kenburns.destroy();
+      animations.kenburns = animate({
+        target: el,
+        effect: kenBurns(),
+        timing: { duration: 4000, iterations: Infinity }
+      });
+    }
+
+    // Gradient Flow
+    function initGradient() {
+      const el = document.getElementById('gradient1');
+      if (animations.gradient) animations.gradient.destroy();
+      animations.gradient = animate({
+        target: el,
+        effect: gradientFlow(),
+        timing: { duration: 3000, iterations: Infinity }
+      });
+    }
+
+    // Typing
+    function initTyping() {
+      const el = document.getElementById('cursor1');
+      if (animations.typing) animations.typing.destroy();
+      animations.typing = animate({
+        target: el,
+        effect: {
+          keyframes: [
+            { opacity: 1 },
+            { opacity: 0 }
+          ]
+        },
+        timing: { duration: 800, iterations: Infinity }
+      });
+    }
+
+    // Progress
+    function initProgress() {
+      const el = document.getElementById('progress1');
+      if (animations.progress) animations.progress.destroy();
+      
+      // Animate stroke-dashoffset
+      const animation = animate({
+        target: el,
+        effect: {
+          keyframes: [
+            { strokeDashoffset: 201 },
+            { strokeDashoffset: 50 }
+          ]
+        },
+        timing: { duration: 2000, iterations: Infinity, direction: 'alternate' }
+      });
+      animations.progress = animation;
+    }
+
+    // Global replay functions
+    window.replayBounce = initBounce;
+    window.replayPulse = initPulse;
+    window.replayShake = initShake;
+    window.replaySpin = initSpin;
+    window.replayFade = initFade;
+    window.replaySlide = initSlide;
+    window.replayScale = initScale;
+    window.replayWiggle = initWiggle;
+    window.replayFloat = initFloat;
+    window.replayElastic = initElastic;
+    window.replaySwing = initSwing;
+    window.replayDots = initDots;
+    window.replayShimmer = initShimmer;
+    window.replayKenBurns = initKenBurns;
+    window.replayGradient = initGradient;
+    window.replayTyping = initTyping;
+    window.replayProgress = initProgress;
+
+    // Initialize all animations on load
+    initBounce();
+    initPulse();
+    initShake();
+    initSpin();
+    initFade();
+    initSlide();
+    initScale();
+    initWiggle();
+    initFloat();
+    initElastic();
+    initSwing();
+    initDots();
+    initShimmer();
+    initKenBurns();
+    initGradient();
+    initTyping();
+    initProgress();
+  </script>
+</body>
+</html>

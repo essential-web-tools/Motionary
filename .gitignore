@@ -1,1 +1,4 @@
-(docs/accessibility.md, docs/architecture.md, docs/composition.md, docs/effects.md, docs/extending.md, docs/performance.md, docs/triggers.md)
+```
+# Build artifacts
+dist/
+```

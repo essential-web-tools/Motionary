@@ -224,6 +224,15 @@ export function chain(animations) {}
  */
 export function group(animations) {}
 
+/**
+ * Timeline composition - Declarative animation sequencing
+ * @param {Object} [options]
+ * @param {number} [options.defaultDuration=1000]
+ * @param {string} [options.defaultEasing='ease']
+ * @returns {Object} Timeline instance with fluent API
+ */
+export function timeline(options) {}
+
 export const version = '${version}';
 
 export default {
@@ -239,6 +248,7 @@ export default {
   stagger,
   chain,
   group,
+  timeline,
   version
 };
 `;

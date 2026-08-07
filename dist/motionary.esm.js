@@ -120,6 +120,7 @@ import { parallel as parallel2 } from "./composition/parallel.js";
 import { stagger as stagger2 } from "./composition/stagger.js";
 import { chain as chain2 } from "./composition/chain.js";
 import { group as group2 } from "./composition/group.js";
+import { timeline as timeline2 } from "./composition/Timeline.js";
 const version = "1.0.0";
 var src_default = {
   animate,
@@ -137,6 +138,7 @@ var src_default = {
   stagger,
   chain,
   group,
+  timeline,
   version
 };
 export {
@@ -156,6 +158,7 @@ export {
   sequence2 as sequence,
   setReducedMotionPolicy,
   stagger2 as stagger,
+  timeline2 as timeline,
   version
 };
 //# sourceMappingURL=motionary.esm.js.map

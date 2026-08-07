@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Motionary Timeline Demo</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      min-height: 100vh;
+      padding: 40px 20px;
+      color: #fff;
+    }
+    
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    
+    h1 {
+      text-align: center;
+      margin-bottom: 10px;
+      font-size: 2.5rem;
+      background: linear-gradient(90deg, #00d9ff, #00ff88);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .subtitle {
+      text-align: center;
+      color: #8892b0;
+      margin-bottom: 40px;
+    }
+    
+    .demo-section {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 30px;
+      margin-bottom: 30px;
+      backdrop-filter: blur(10px);
+    }
+    
+    .demo-section h2 {
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+      color: #00d9ff;
+    }
+    
+    .demo-box {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      align-items: center;
+      min-height: 100px;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 12px;
+    }
+    
+    .box {
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    
+    .box-1 { background: linear-gradient(135deg, #ff6b6b, #ee5a5a); }
+    .box-2 { background: linear-gradient(135deg, #4ecdc4, #44a08d); }
+    .box-3 { background: linear-gradient(135deg, #a8e063, #56ab2f); }
+    .box-4 { background: linear-gradient(135deg, #f093fb, #f5576c); }
+    .box-5 { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+    
+    .controls {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    
+    button {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+    
+    button:active {
+      transform: translateY(0);
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #00d9ff, #00ff88);
+      color: #1a1a2e;
+    }
+    
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .btn-danger {
+      background: linear-gradient(135deg, #ff6b6b, #ee5a5a);
+      color: #fff;
+    }
+    
+    .status {
+      margin-top: 15px;
+      padding: 15px;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 13px;
+      color: #00ff88;
+    }
+    
+    code {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    
+    .hero-element {
+      text-align: center;
+      padding: 40px;
+    }
+    
+    .hero-title {
+      font-size: 3rem;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    
+    .hero-subtitle {
+      font-size: 1.2rem;
+      color: #8892b0;
+      opacity: 0;
+      transform: translateY(20px);
+      margin-top: 15px;
+    }
+    
+    .hero-button {
+      margin-top: 30px;
+      opacity: 0;
+      transform: scale(0.8);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Motionary Timeline Demo</h1>
+    <p class="subtitle">Declarative animation sequencing with a fluent API</p>
+    
+    <!-- Demo 1: Basic Timeline -->
+    <div class="demo-section">
+      <h2>1. Basic Sequential Timeline</h2>
+      <div class="demo-box" id="demo1">
+        <div class="box box-1">1</div>
+        <div class="box box-2">2</div>
+        <div class="box box-3">3</div>
+        <div class="box box-4">4</div>
+        <div class="box box-5">5</div>
+      </div>
+      <div class="controls">
+        <button class="btn-primary" onclick="playDemo1()">Play Timeline</button>
+        <button class="btn-secondary" onclick="pauseDemo1()">Pause</button>
+        <button class="btn-secondary" onclick="resumeDemo1()">Resume</button>
+        <button class="btn-danger" onclick="resetDemo1()">Reset</button>
+      </div>
+      <div class="status" id="status1">Ready</div>
+    </div>
+    
+    <!-- Demo 2: Timeline with Labels -->
+    <div class="demo-section">
+      <h2>2. Timeline with Labels (Parallel Animations)</h2>
+      <div class="demo-box" id="demo2">
+        <div class="box box-1">A</div>
+        <div class="box box-2">B</div>
+        <div class="box box-3">C</div>
+      </div>
+      <div class="controls">
+        <button class="btn-primary" onclick="playDemo2()">Play Timeline</button>
+        <button class="btn-danger" onclick="resetDemo2()">Reset</button>
+      </div>
+      <div class="status" id="status2">Ready</div>
+    </div>
+    
+    <!-- Demo 3: Hero Animation -->
+    <div class="demo-section">
+      <h2>3. Hero Section Animation</h2>
+      <div class="hero-element" id="demo3">
+        <h3 class="hero-title">Welcome to Motionary</h3>
+        <p class="hero-subtitle">Beautiful animations made simple</p>
+        <button class="hero-button btn-primary">Get Started</button>
+      </div>
+      <div class="controls">
+        <button class="btn-primary" onclick="playDemo3()">Play Hero Animation</button>
+        <button class="btn-danger" onclick="resetDemo3()">Reset</button>
+      </div>
+      <div class="status" id="status3">Ready</div>
+    </div>
+    
+    <!-- Demo 4: Playback Control -->
+    <div class="demo-section">
+      <h2>4. Advanced Playback Control</h2>
+      <div class="demo-box" id="demo4">
+        <div class="box box-1">X</div>
+        <div class="box box-2">Y</div>
+        <div class="box box-3">Z</div>
+      </div>
+      <div class="controls">
+        <button class="btn-primary" onclick="playDemo4()">Play</button>
+        <button class="btn-secondary" onclick="pauseDemo4()">Pause</button>
+        <button class="btn-secondary" onclick="seekDemo4(500)">Seek 500ms</button>
+        <button class="btn-secondary" onclick="seekDemo4(1000)">Seek 1000ms</button>
+        <button class="btn-danger" onclick="resetDemo4()">Reset</button>
+      </div>
+      <div class="status" id="status4">
+        Ready | <code>tl.getCurrentTime()</code>: <span id="currentTime4">0</span>ms | 
+        <code>tl.getTotalDuration()</code>: <span id="totalDuration4">0</span>ms
+      </div>
+    </div>
+  </div>
+  
+  <script type="module">
+    import { timeline } from '../dist/motionary.esm.js';
+    import { fadeIn, fadeOut, scaleIn, scaleOut, slideUp, slideDown } from '../dist/motionary.esm.js';
+    
+    let tl1, tl2, tl3, tl4;
+    
+    // Demo 1: Basic Sequential
+    window.playDemo1 = function() {
+      const status = document.getElementById('status1');
+      
+      if (tl1) tl1.destroy();
+      
+      tl1 = timeline({ defaultDuration: 400 })
+        .to('#demo1 .box-1', { effect: scaleIn })
+        .to('#demo1 .box-2', { effect: scaleIn })
+        .to('#demo1 .box-3', { effect: scaleIn })
+        .to('#demo1 .box-4', { effect: scaleIn })
+        .to('#demo1 .box-5', { effect: scaleIn })
+        .wait(200)
+        .to('#demo1 .box-1', { effect: slideUp })
+        .to('#demo1 .box-2', { effect: slideUp })
+        .to('#demo1 .box-3', { effect: slideUp })
+        .to('#demo1 .box-4', { effect: slideUp })
+        .to('#demo1 .box-5', { effect: slideUp });
+      
+      status.textContent = 'Playing...';
+      
+      tl1.play().then(() => {
+        status.textContent = 'Complete! Total duration: ' + tl1.getTotalDuration() + 'ms';
+      });
+      
+      updateStatus();
+    };
+    
+    window.pauseDemo1 = function() {
+      if (tl1) {
+        tl1.pause();
+        document.getElementById('status1').textContent = 'Paused at ' + tl1.getCurrentTime() + 'ms';
+      }
+    };
+    
+    window.resumeDemo1 = function() {
+      if (tl1) {
+        tl1.resume();
+        document.getElementById('status1').textContent = 'Playing...';
+      }
+    };
+    
+    window.resetDemo1 = function() {
+      if (tl1) {
+        tl1.cancel();
+        document.getElementById('status1').textContent = 'Reset';
+      }
+    };
+    
+    // Demo 2: With Labels
+    window.playDemo2 = function() {
+      const status = document.getElementById('status2');
+      
+      if (tl2) tl2.destroy();
+      
+      tl2 = timeline({ defaultDuration: 500 })
+        .label('start')
+        .to('#demo2 .box-1', { effect: fadeIn })
+        .to('#demo2 .box-2', { effect: fadeIn })
+        .at('start')
+        .to('#demo2 .box-3', { effect: scaleIn })
+        .wait(300)
+        .parallel(t => {
+          t.to('#demo2 .box-1', { effect: slideUp });
+          t.to('#demo2 .box-2', { effect: slideUp });
+          t.to('#demo2 .box-3', { effect: slideUp });
+        });
+      
+      status.textContent = 'Playing with labels...';
+      
+      tl2.play().then(() => {
+        status.textContent = 'Complete!';
+      });
+    };
+    
+    window.resetDemo2 = function() {
+      if (tl2) {
+        tl2.cancel();
+        document.getElementById('status2').textContent = 'Reset';
+      }
+    };
+    
+    // Demo 3: Hero Animation
+    window.playDemo3 = function() {
+      const status = document.getElementById('status3');
+      
+      if (tl3) tl3.destroy();
+      
+      tl3 = timeline()
+        .to('.hero-title', { 
+          effect: slideUp, 
+          timing: { duration: 800, easing: 'ease-out' } 
+        })
+        .to('.hero-subtitle', { 
+          effect: fadeIn, 
+          timing: { duration: 600 } 
+        })
+        .to('.hero-button', { 
+          effect: scaleIn, 
+          timing: { duration: 400 } 
+        });
+      
+      status.textContent = 'Playing hero animation...';
+      
+      tl3.play().then(() => {
+        status.textContent = 'Hero animation complete!';
+      });
+    };
+    
+    window.resetDemo3 = function() {
+      if (tl3) {
+        tl3.cancel();
+        document.getElementById('status3').textContent = 'Reset';
+      }
+    };
+    
+    // Demo 4: Playback Control
+    window.playDemo4 = function() {
+      const status = document.getElementById('status4');
+      
+      if (tl4) tl4.destroy();
+      
+      tl4 = timeline({ defaultDuration: 600 })
+        .to('#demo4 .box-1', { effect: scaleIn })
+        .to('#demo4 .box-2', { effect: scaleIn })
+        .to('#demo4 .box-3', { effect: scaleIn })
+        .wait(200)
+        .parallel(t => {
+          t.to('#demo4 .box-1', { effect: slideUp });
+          t.to('#demo4 .box-2', { effect: slideUp });
+          t.to('#demo4 .box-3', { effect: slideUp });
+        });
+      
+      // Update time display
+      const updateTime = () => {
+        if (tl4 && tl4.isPlaying) {
+          document.getElementById('currentTime4').textContent = Math.round(tl4.getCurrentTime());
+          requestAnimationFrame(updateTime);
+        }
+      };
+      
+      document.getElementById('totalDuration4').textContent = tl4.getTotalDuration();
+      
+      tl4.play().then(() => {
+        document.getElementById('currentTime4').textContent = Math.round(tl4.getCurrentTime());
+        status.innerHTML = `Complete! <code>tl.getCurrentTime()</code>: <span id="currentTime4">${Math.round(tl4.getCurrentTime())}</span>ms | <code>tl.getTotalDuration()</code>: ${tl4.getTotalDuration()}ms`;
+      });
+      
+      updateTime();
+    };
+    
+    window.pauseDemo4 = function() {
+      if (tl4) {
+        tl4.pause();
+      }
+    };
+    
+    window.seekDemo4 = function(time) {
+      if (tl4) {
+        tl4.seek(time);
+        document.getElementById('currentTime4').textContent = time;
+      }
+    };
+    
+    window.resetDemo4 = function() {
+      if (tl4) {
+        tl4.cancel();
+        document.getElementById('currentTime4').textContent = '0';
+      }
+    };
+    
+    // Auto-play first demo on load
+    setTimeout(() => {
+      window.playDemo1();
+    }, 500);
+  </script>
+</body>
+</html>

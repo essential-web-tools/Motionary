@@ -191,6 +191,7 @@ export { parallel } from './composition/parallel.js';
 export { stagger } from './composition/stagger.js';
 export { chain } from './composition/chain.js';
 export { group } from './composition/group.js';
+export { timeline } from './composition/Timeline.js';
 
 // Export version
 export const version = '1.0.0';
@@ -212,5 +213,6 @@ export default {
   stagger,
   chain,
   group,
+  timeline,
   version
 };

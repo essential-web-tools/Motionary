@@ -209,6 +209,94 @@ stagger({
 ### Motion
 - `bounce`, `elastic`, `pulse`, `shake`, `wiggle`, `swing`, `float`
 
+### Timeline (NEW)
+
+Create declarative animation timelines with a fluent API:
+
+```javascript
+import { timeline } from 'motionary/composition';
+import { fadeIn, slideUp, scaleIn } from 'motionary/effects';
+
+timeline({ defaultDuration: 500 })
+  .to('.box', { effect: fadeIn })
+  .wait(200)
+  .to('.text', { effect: slideUp })
+  .from('.image', { effect: scaleIn })  // Animate FROM scaled state
+  .label('hero')
+  .to('.button', { effect: fadeIn })
+  .at('hero')  // Go back to 'hero' label for parallel animation
+  .to('.icon', { effect: scaleIn })
+  .parallel(t => {
+    t.to('.title', { effect: fadeIn });
+    t.to('.subtitle', { effect: slideUp });
+  })
+  .play();
+
+// Playback control
+const tl = timeline()
+  .to('.element', { effect: fadeIn, timing: { duration: 600 } })
+  .to('.content', { effect: slideUp });
+
+tl.play();
+tl.pause();
+tl.resume();
+tl.seek(500);  // Jump to 500ms
+tl.destroy();  // Cleanup
+
+// Properties
+tl.isPlaying;      // true/false
+tl.isPaused;       // true/false  
+tl.getCurrentTime();   // Current position in ms
+tl.getTotalDuration(); // Total duration in ms
+```
+
+
+### Parallel
+
+Run animations simultaneously:
+
+```javascript
+import { parallel } from 'motionary/composition';
+
+parallel([
+  { target: '.title', effect: fadeIn },
+  { target: '.image', effect: scaleIn }
+]).play();
+```
+
+### Stagger
+
+Apply animations with incremental delays:
+
+```javascript
+import { stagger } from 'motionary/composition';
+import { fadeIn } from 'motionary/effects/opacity';
+
+stagger({
+  target: '.card',
+  effect: fadeIn,
+  delay: 80,           // Delay between each element
+  from: 'start',       // 'start', 'end', 'center', 'random'
+  timing: {
+    duration: 400
+  }
+}).play();
+```
+
+## Effects
+
+### Opacity
+- `fadeIn`, `fadeOut`, `fade({ from, to })`
+
+### Transform
+- `slide({ x, y, z, invert })`, `slideIn({ x, y })`, `slideOut({ x, y })`
+- `scale({ from, to })`, `scaleIn`, `scaleOut`
+- `rotate({ degrees, axis })`, `rotateIn`, `rotateOut`
+- `flip({ axis })`
+
+### Motion
+- `bounce`, `elastic`, `pulse`, `shake`, `wiggle`, `swing`, `float`
+
 ### Filters
 - `blur({ from, to })`, `blurIn`, `blurOut`
 - `brightness({ from, to })`, `contrast({ from, to })`

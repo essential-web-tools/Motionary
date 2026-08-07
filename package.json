@@ -1,5 +1,5 @@
 {
-  "name": "motionary",
+  "name": "@essential-web-tools/motionary",
   "version": "1.0.0",
   "description": "A lightweight, modular, tree-shakeable JavaScript animation library built on the Web Animations API",
   "type": "module",
@@ -50,7 +50,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/motionary/motionary.git"
+    "url": "https://github.com/essential-web-tools/motionary.git"
   },
   "keywords": [
     "animation",
@@ -60,9 +60,10 @@
     "modular",
     "tree-shakeable",
     "performance",
-    "browser"
+    "browser",
+    "essential-web-tools"
   ],
-  "author": "",
+  "author": "Essential Web Tools",
   "license": "MIT",
   "devDependencies": {
     "esbuild": "^0.20.0",

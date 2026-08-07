@@ -341,31 +341,31 @@ describe('Registry', () => {
   });
 
   test('should register custom effect', () => {
-    const { registerEffect, getEffect } = require('../src/core/Registry.js');
-    
-    const customEffect = {
-      name: 'customEffect',
-      keyframes: [{ opacity: 0 }, { opacity: 1 }]
-    };
-    
-    registerEffect('customEffect', customEffect);
-    const retrieved = getEffect('customEffect');
-    
-    expect(retrieved).toEqual(customEffect);
+    import('../src/core/Registry.js').then(({ registerEffect, getEffect }) => {
+      const customEffect = {
+        name: 'customEffect',
+        keyframes: [{ opacity: 0 }, { opacity: 1 }]
+      };
+      
+      registerEffect('customEffect', customEffect);
+      const retrieved = getEffect('customEffect');
+      
+      expect(retrieved).toEqual(customEffect);
+    });
   });
 
   test('should register custom trigger', () => {
-    const { registerTrigger, getTrigger } = require('../src/core/Registry.js');
-    
-    const customTrigger = {
-      name: 'customTrigger',
-      setup: () => () => {}
-    };
-    
-    registerTrigger('customTrigger', customTrigger);
-    const retrieved = getTrigger('customTrigger');
-    
-    expect(retrieved).toEqual(customTrigger);
+    import('../src/core/Registry.js').then(({ registerTrigger, getTrigger }) => {
+      const customTrigger = {
+        name: 'customTrigger',
+        setup: () => () => {}
+      };
+      
+      registerTrigger('customTrigger', customTrigger);
+      const retrieved = getTrigger('customTrigger');
+      
+      expect(retrieved).toEqual(customTrigger);
+    });
   });
 });
 

@@ -27,9 +27,9 @@ var Motionary = (() => {
   var src_exports = {};
   __export(src_exports, {
     AnimationController: () => import_AnimationController2.AnimationController,
-    Lifecycle: () => import_Lifecycle.Lifecycle,
+    Lifecycle: () => import_Lifecycle2.Lifecycle,
     Registry: () => import_Registry2.Registry,
-    TargetResolver: () => import_TargetResolver.TargetResolver,
+    TargetResolver: () => import_TargetResolver2.TargetResolver,
     animate: () => animate,
     chain: () => import_chain.chain,
     default: () => src_default,
@@ -47,6 +47,8 @@ var Motionary = (() => {
   });
   var import_AnimationController = require("./core/AnimationController.js");
   var import_Registry = require("./core/Registry.js");
+  var import_TargetResolver = require("./core/TargetResolver.js");
+  var import_Lifecycle = require("./core/Lifecycle.js");
   var import_load = require("./triggers/load.js");
   var import_hover = require("./triggers/hover.js");
   var import_click = require("./triggers/click.js");
@@ -56,8 +58,8 @@ var Motionary = (() => {
   var import_keyboard = require("./triggers/keyboard.js");
   var import_manual = require("./triggers/manual.js");
   var import_AnimationController2 = require("./core/AnimationController.js");
-  var import_TargetResolver = require("./core/TargetResolver.js");
-  var import_Lifecycle = require("./core/Lifecycle.js");
+  var import_TargetResolver2 = require("./core/TargetResolver.js");
+  var import_Lifecycle2 = require("./core/Lifecycle.js");
   var import_Registry2 = require("./core/Registry.js");
   var import_sequence = require("./composition/sequence.js");
   var import_parallel = require("./composition/parallel.js");
@@ -65,6 +67,12 @@ var Motionary = (() => {
   var import_chain = require("./composition/chain.js");
   var import_group = require("./composition/group.js");
   var import_Timeline = require("./composition/Timeline.js");
+  var import_sequence2 = require("./composition/sequence.js");
+  var import_parallel2 = require("./composition/parallel.js");
+  var import_stagger2 = require("./composition/stagger.js");
+  var import_chain2 = require("./composition/chain.js");
+  var import_group2 = require("./composition/group.js");
+  var import_Timeline2 = require("./composition/Timeline.js");
   const builtInTriggers = {
     load: import_load.load,
     hover: import_hover.hover,
@@ -169,15 +177,15 @@ var Motionary = (() => {
     getTrigger,
     setReducedMotionPolicy,
     AnimationController: import_AnimationController.AnimationController,
-    TargetResolver,
-    Lifecycle,
+    TargetResolver: import_TargetResolver.TargetResolver,
+    Lifecycle: import_Lifecycle.Lifecycle,
     Registry: import_Registry.Registry,
-    sequence,
-    parallel,
-    stagger,
-    chain,
-    group,
-    timeline,
+    sequence: import_sequence2.sequence,
+    parallel: import_parallel2.parallel,
+    stagger: import_stagger2.stagger,
+    chain: import_chain2.chain,
+    group: import_group2.group,
+    timeline: import_Timeline2.timeline,
     version
   };
   return __toCommonJS(src_exports);

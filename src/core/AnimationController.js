@@ -26,8 +26,10 @@ export class AnimationController {
     this.lifecycle = new Lifecycle(this);
     this._destroyed = false;
 
-    // Handle reduced motion preference
-    this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Handle reduced motion preference (safe for SSR/testing)
+    this.reducedMotion = typeof window !== 'undefined' && window.matchMedia 
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches 
+      : false;
     
     if (this.reducedMotion && options.respectReducedMotion !== false) {
       this._applyReducedMotion();

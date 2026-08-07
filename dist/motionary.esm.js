@@ -8,6 +8,8 @@
 
 import { AnimationController } from "./core/AnimationController.js";
 import { Registry } from "./core/Registry.js";
+import { TargetResolver } from "./core/TargetResolver.js";
+import { Lifecycle } from "./core/Lifecycle.js";
 import { load } from "./triggers/load.js";
 import { hover } from "./triggers/hover.js";
 import { click } from "./triggers/click.js";
@@ -115,13 +117,19 @@ import { AnimationController as AnimationController2 } from "./core/AnimationCon
 import { TargetResolver as TargetResolver2 } from "./core/TargetResolver.js";
 import { Lifecycle as Lifecycle2 } from "./core/Lifecycle.js";
 import { Registry as Registry2 } from "./core/Registry.js";
-import { sequence as sequence2 } from "./composition/sequence.js";
-import { parallel as parallel2 } from "./composition/parallel.js";
-import { stagger as stagger2 } from "./composition/stagger.js";
-import { chain as chain2 } from "./composition/chain.js";
-import { group as group2 } from "./composition/group.js";
-import { timeline as timeline2 } from "./composition/Timeline.js";
+import { sequence } from "./composition/sequence.js";
+import { parallel } from "./composition/parallel.js";
+import { stagger } from "./composition/stagger.js";
+import { chain } from "./composition/chain.js";
+import { group } from "./composition/group.js";
+import { timeline } from "./composition/Timeline.js";
 const version = "1.0.0";
+import { sequence as seq } from "./composition/sequence.js";
+import { parallel as par } from "./composition/parallel.js";
+import { stagger as stag } from "./composition/stagger.js";
+import { chain as ch } from "./composition/chain.js";
+import { group as grp } from "./composition/group.js";
+import { timeline as tl } from "./composition/Timeline.js";
 var src_default = {
   animate,
   registerEffect,
@@ -133,12 +141,12 @@ var src_default = {
   TargetResolver,
   Lifecycle,
   Registry,
-  sequence,
-  parallel,
-  stagger,
-  chain,
-  group,
-  timeline,
+  sequence: seq,
+  parallel: par,
+  stagger: stag,
+  chain: ch,
+  group: grp,
+  timeline: tl,
   version
 };
 export {
@@ -147,18 +155,18 @@ export {
   Registry2 as Registry,
   TargetResolver2 as TargetResolver,
   animate,
-  chain2 as chain,
+  chain,
   src_default as default,
   getEffect,
   getTrigger,
-  group2 as group,
-  parallel2 as parallel,
+  group,
+  parallel,
   registerEffect,
   registerTrigger,
-  sequence2 as sequence,
+  sequence,
   setReducedMotionPolicy,
-  stagger2 as stagger,
-  timeline2 as timeline,
+  stagger,
+  timeline,
   version
 };
 //# sourceMappingURL=motionary.esm.js.map

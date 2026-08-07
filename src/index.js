@@ -198,6 +198,14 @@ export { timeline } from './composition/Timeline.js';
 // Export version
 export const version = '1.0.0';
 
+// Import composition functions for default export
+import { sequence as seq } from './composition/sequence.js';
+import { parallel as par } from './composition/parallel.js';
+import { stagger as stag } from './composition/stagger.js';
+import { chain as ch } from './composition/chain.js';
+import { group as grp } from './composition/group.js';
+import { timeline as tl } from './composition/Timeline.js';
+
 // Default export
 export default {
   animate,
@@ -210,11 +218,11 @@ export default {
   TargetResolver,
   Lifecycle,
   Registry,
-  sequence,
-  parallel,
-  stagger,
-  chain,
-  group,
-  timeline,
+  sequence: seq,
+  parallel: par,
+  stagger: stag,
+  chain: ch,
+  group: grp,
+  timeline: tl,
   version
 };

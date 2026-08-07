@@ -2,7 +2,11 @@
 
 ![Motionary Logo](assets/motionary-logo.svg)
 
+![Essential Web Tools](assets/ewt-logo.svg)
+
 > A lightweight, modular animation library for the modern web.
+
+**By [Essential Web Tools](https://github.com/essential-web-tools)** — Fast, lightweight, and open web technologies that help developers build better software with less complexity.
 
 Lightweight, modular, tree-shakeable JavaScript animations powered by the Web Animations API.
 
@@ -23,7 +27,7 @@ Lightweight, modular, tree-shakeable JavaScript animations powered by the Web An
 ### npm
 
 ```bash
-npm install motionary
+npm install @essential-web-tools/motionary
 ```
 
 ### CDN (100% Frontend - No Build Required)
@@ -35,8 +39,8 @@ Motionary can be used directly in the browser via CDN with zero build steps. Per
 ```html
 <!-- Full library as ES Module -->
 <script type="module">
-  import { animate } from 'https://cdn.jsdelivr.net/npm/motionary/dist/motionary.esm.js';
-  import { fadeIn } from 'https://cdn.jsdelivr.net/npm/motionary/src/effects/opacity/fadeIn.js';
+  import { animate } from 'https://cdn.jsdelivr.net/npm/@essential-web-tools/motionary/dist/motionary.esm.js';
+  import { fadeIn } from 'https://cdn.jsdelivr.net/npm/@essential-web-tools/motionary/src/effects/opacity/fadeIn.js';
   
   animate({
     target: '.hero',
@@ -48,7 +52,7 @@ Motionary can be used directly in the browser via CDN with zero build steps. Per
 
 ```html
 <!-- Minified IIFE build for traditional script tag -->
-<script src="https://cdn.jsdelivr.net/npm/motionary/dist/motionary.min.iife.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@essential-web-tools/motionary/dist/motionary.min.iife.js"></script>
 <script>
   // Library available as global Motionary object
   const { animate } = Motionary;
@@ -65,8 +69,8 @@ Motionary can be used directly in the browser via CDN with zero build steps. Per
 
 ```html
 <script type="module">
-  import { animate } from 'https://unpkg.com/motionary/dist/motionary.esm.js';
-  import { slideUp } from 'https://unpkg.com/motionary/src/effects/transform/slideUp.js';
+  import { animate } from 'https://unpkg.com/@essential-web-tools/motionary/dist/motionary.esm.js';
+  import { slideUp } from 'https://unpkg.com/@essential-web-tools/motionary/src/effects/transform/slideUp.js';
   
   animate({
     target: '.box',
@@ -74,25 +78,52 @@ Motionary can be used directly in the browser via CDN with zero build steps. Per
     timing: { duration: 400 }
   });
 </script>
+
+#### Using GitHub CDN (Works Immediately - No npm Publication Required)
+
+If you want to use Motionary before it's published to npm, or prefer GitHub-hosted CDN:
+
+```html
+<!-- jsDelivr GitHub CDN -->
+<script type="module">
+  import { animate } from 'https://cdn.jsdelivr.net/gh/essential-web-tools/motionary@main/dist/motionary.esm.js';
+  import { fadeIn } from 'https://cdn.jsdelivr.net/gh/essential-web-tools/motionary@main/src/effects/opacity/fadeIn.js';
+
+  animate({
+    target: '.hero',
+    effect: fadeIn,
+    timing: { duration: 600, easing: 'ease-out' }
+  });
+</script>
 ```
+
+```html
+<!-- Raw GitHub Content -->
+<script type="module">
+  import { animate } from 'https://raw.githubusercontent.com/essential-web-tools/motionary/main/dist/motionary.esm.js';
+</script>
+```
+
+**Note:** Replace `@main` with a specific version tag (e.g., `@v1.0.0`) for production stability.
 
 #### CDN Usage Tips
 
 - **For production**: Use the minified IIFE build (`motionary.min.iife.js`) for smallest size
 - **For development**: Use ES modules for better debugging experience
-- **Version pinning**: Lock to specific versions: `motionary@1.0.0/dist/...`
+- **Version pinning**: Lock to specific versions: `@essential-web-tools/motionary@1.0.0/dist/...`
 - **Individual imports**: Import only needed effects to reduce bandwidth:
   ```html
   <script type="module">
-    import { animate } from 'https://cdn.jsdelivr.net/npm/motionary/dist/motionary.esm.js';
-    import { fadeIn } from 'https://cdn.jsdelivr.net/npm/motionary/src/effects/opacity/fadeIn.js';
+    import { animate } from 'https://cdn.jsdelivr.net/npm/@essential-web-tools/motionary/dist/motionary.esm.js';
+    import { fadeIn } from 'https://cdn.jsdelivr.net/npm/@essential-web-tools/motionary/src/effects/opacity/fadeIn.js';
     // Only fadeIn is loaded, not the entire effects catalog
   </script>
   ```
+- **GitHub CDN (works before npm publish)**: Use `cdn.jsdelivr.net/gh/essential-web-tools/motionary@main/...` for immediate access without waiting for npm publication
 
 ### Direct Download
 
-Download the [latest release](https://github.com/motionary/motionary/releases) and include locally:
+Download the [latest release](https://github.com/essential-web-tools/motionary/releases) and include locally:
 
 ```html
 <script src="./motionary.min.iife.js"></script>
@@ -103,8 +134,8 @@ Download the [latest release](https://github.com/motionary/motionary/releases) a
 ### Basic Fade Animation
 
 ```javascript
-import { animate } from 'motionary';
-import { fadeIn } from 'motionary/effects/opacity';
+import { animate } from '@essential-web-tools/motionary';
+import { fadeIn } from '@essential-web-tools/motionary/effects/opacity';
 
 animate({
   target: '.hero',
@@ -119,8 +150,8 @@ animate({
 ### Scroll-Reveal Animation
 
 ```javascript
-import { animate } from 'motionary';
-import { slideUp } from 'motionary/effects/transform';
+import { animate } from '@essential-web-tools/motionary';
+import { slideUp } from '@essential-web-tools/motionary/effects/transform';
 
 animate({
   target: '.card',
@@ -140,8 +171,8 @@ animate({
 ### Hover Animation
 
 ```javascript
-import { animate } from 'motionary';
-import { scale } from 'motionary/effects/transform';
+import { animate } from '@essential-web-tools/motionary';
+import { scale } from '@essential-web-tools/motionary/effects/transform';
 
 animate({
   target: '.button',
@@ -156,19 +187,19 @@ For optimal bundle size, import only what you need:
 
 ```javascript
 // Core
-import { animate, registerEffect, registerTrigger } from 'motionary';
+import { animate, registerEffect, registerTrigger } from '@essential-web-tools/motionary';
 
 // Individual effects
-import { fadeIn } from 'motionary/effects/opacity';
-import { slideUp } from 'motionary/effects/transform';
-import { blurIn } from 'motionary/effects/filters';
+import { fadeIn } from '@essential-web-tools/motionary/effects/opacity';
+import { slideUp } from '@essential-web-tools/motionary/effects/transform';
+import { blurIn } from '@essential-web-tools/motionary/effects/filters';
 
 // Composition
-import { sequence, parallel, stagger } from 'motionary/composition';
+import { sequence, parallel, stagger } from '@essential-web-tools/motionary/composition';
 
 // Triggers
-import { intersection } from 'motionary/triggers/intersection';
-import { hover } from 'motionary/triggers/hover';
+import { intersection } from '@essential-web-tools/motionary/triggers/intersection';
+import { hover } from '@essential-web-tools/motionary/triggers/hover';
 ```
 
 ## API Reference
@@ -229,9 +260,9 @@ animation.finished();  // Promise that resolves on finish
 Run animations one after another:
 
 ```javascript
-import { sequence } from 'motionary/composition';
-import { fadeIn } from 'motionary/effects/opacity';
-import { slideUp } from 'motionary/effects/transform';
+import { sequence } from '@essential-web-tools/motionary/composition';
+import { fadeIn } from '@essential-web-tools/motionary/effects/opacity';
+import { slideUp } from '@essential-web-tools/motionary/effects/transform';
 
 sequence([
   { target: '.title', effect: fadeIn },
@@ -245,7 +276,7 @@ sequence([
 Run animations simultaneously:
 
 ```javascript
-import { parallel } from 'motionary/composition';
+import { parallel } from '@essential-web-tools/motionary/composition';
 
 parallel([
   { target: '.title', effect: fadeIn },
@@ -258,8 +289,8 @@ parallel([
 Apply animations with incremental delays:
 
 ```javascript
-import { stagger } from 'motionary/composition';
-import { fadeIn } from 'motionary/effects/opacity';
+import { stagger } from '@essential-web-tools/motionary/composition';
+import { fadeIn } from '@essential-web-tools/motionary/effects/opacity';
 
 stagger({
   target: '.card',
@@ -291,8 +322,8 @@ stagger({
 Create declarative animation timelines with a fluent API:
 
 ```javascript
-import { timeline } from 'motionary/composition';
-import { fadeIn, slideUp, scaleIn } from 'motionary/effects';
+import { timeline } from '@essential-web-tools/motionary/composition';
+import { fadeIn, slideUp, scaleIn } from '@essential-web-tools/motionary/effects';
 
 timeline({ defaultDuration: 500 })
   .to('.box', { effect: fadeIn })
@@ -333,7 +364,7 @@ tl.getTotalDuration(); // Total duration in ms
 Run animations simultaneously:
 
 ```javascript
-import { parallel } from 'motionary/composition';
+import { parallel } from '@essential-web-tools/motionary/composition';
 
 parallel([
   { target: '.title', effect: fadeIn },
@@ -346,8 +377,8 @@ parallel([
 Apply animations with incremental delays:
 
 ```javascript
-import { stagger } from 'motionary/composition';
-import { fadeIn } from 'motionary/effects/opacity';
+import { stagger } from '@essential-web-tools/motionary/composition';
+import { fadeIn } from '@essential-web-tools/motionary/effects/opacity';
 
 stagger({
   target: '.card',
@@ -414,7 +445,7 @@ stagger({
 ## Custom Effects
 
 ```javascript
-import { registerEffect } from 'motionary';
+import { registerEffect } from '@essential-web-tools/motionary';
 
 registerEffect('myEffect', {
   name: 'myEffect',
@@ -434,7 +465,7 @@ animate({
 ## Custom Triggers
 
 ```javascript
-import { registerTrigger } from 'motionary';
+import { registerTrigger } from '@essential-web-tools/motionary';
 
 registerTrigger('myTrigger', {
   name: 'myTrigger',
@@ -469,7 +500,7 @@ animate({
 });
 
 // Set global policy
-import { setReducedMotionPolicy } from 'motionary';
+import { setReducedMotionPolicy } from '@essential-web-tools/motionary';
 setReducedMotionPolicy('reduce'); // 'disable', 'reduce', 'simplify'
 ```
 
@@ -506,4 +537,4 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for development guidelines.
 
 ## License
 
-MIT © Motionary Contributors
+MIT © Essential Web Tools

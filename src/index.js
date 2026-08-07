@@ -5,6 +5,8 @@
 
 import { AnimationController } from './core/AnimationController.js';
 import { Registry } from './core/Registry.js';
+import { TargetResolver } from './core/TargetResolver.js';
+import { Lifecycle } from './core/Lifecycle.js';
 
 // Import built-in triggers
 import { load } from './triggers/load.js';
@@ -193,8 +195,42 @@ export { chain } from './composition/chain.js';
 export { group } from './composition/group.js';
 export { timeline } from './composition/Timeline.js';
 
+// Export physics module
+export { spring, springFade, springScale, springSlide, animateSpring } from './physics/spring.js';
+export { inertia, inertiaScroll, inertiaSwipe, animateInertia } from './physics/inertia.js';
+export { snap, snapX, snapY, animateSnap } from './physics/snap.js';
+export { motionPath, circularPath, figureEightPath, wavePath, animateMotionPath } from './physics/motionPath.js';
+
+// Export plugins module
+export { registerPlugin, getPlugin, unregisterPlugin, listPlugins, applyPlugins } from './plugins/index.js';
+export { debugPlugin, performancePlugin, createCallbackPlugin, createEasingPlugin } from './plugins/index.js';
+
+// Export gestures module
+export { gesture, swipe, GestureRecognizer, GestureType } from './gestures/index.js';
+
 // Export version
 export const version = '1.0.0';
+
+// Import composition functions for default export
+import { sequence as seq } from './composition/sequence.js';
+import { parallel as par } from './composition/parallel.js';
+import { stagger as stag } from './composition/stagger.js';
+import { chain as ch } from './composition/chain.js';
+import { group as grp } from './composition/group.js';
+import { timeline as tl } from './composition/Timeline.js';
+
+// Import physics
+import { spring, springFade, springScale, springSlide } from './physics/spring.js';
+import { inertia, inertiaScroll, inertiaSwipe } from './physics/inertia.js';
+import { snap, snapX, snapY } from './physics/snap.js';
+import { motionPath, circularPath, figureEightPath, wavePath } from './physics/motionPath.js';
+
+// Import plugins
+import { registerPlugin, getPlugin, unregisterPlugin, listPlugins, applyPlugins } from './plugins/index.js';
+import { debugPlugin, performancePlugin, createCallbackPlugin, createEasingPlugin } from './plugins/index.js';
+
+// Import gestures
+import { gesture, swipe, GestureRecognizer, GestureType } from './gestures/index.js';
 
 // Default export
 export default {
@@ -208,11 +244,41 @@ export default {
   TargetResolver,
   Lifecycle,
   Registry,
-  sequence,
-  parallel,
-  stagger,
-  chain,
-  group,
-  timeline,
+  sequence: seq,
+  parallel: par,
+  stagger: stag,
+  chain: ch,
+  group: grp,
+  timeline: tl,
+  // Physics
+  spring,
+  springFade,
+  springScale,
+  springSlide,
+  inertia,
+  inertiaScroll,
+  inertiaSwipe,
+  snap,
+  snapX,
+  snapY,
+  motionPath,
+  circularPath,
+  figureEightPath,
+  wavePath,
+  // Plugins
+  registerPlugin,
+  getPlugin,
+  unregisterPlugin,
+  listPlugins,
+  applyPlugins,
+  debugPlugin,
+  performancePlugin,
+  createCallbackPlugin,
+  createEasingPlugin,
+  // Gestures
+  gesture,
+  swipe,
+  GestureRecognizer,
+  GestureType,
   version
 };

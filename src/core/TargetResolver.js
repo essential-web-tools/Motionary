@@ -59,3 +59,12 @@ export class TargetResolver {
     }
   }
 }
+
+/**
+ * Convenience function for resolving targets
+ * @param {string|Element|NodeList|HTMLCollection|Function|array} target
+ * @returns {Element[]}
+ */
+export function resolveTarget(target) {
+  return TargetResolver.resolve(target);
+}
